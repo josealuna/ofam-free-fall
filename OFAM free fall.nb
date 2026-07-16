@@ -1,0 +1,616 @@
+Notebook[{Cell[
+CellGroupData[{Cell[
+TextData[{"OFAM"," ","in"," ","free"," ","fall"}],
+"Title",ExpressionUUID -> "edf1a20c-3ff0-4b9b-b873-e13565134fa1"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Defining"," ","the"," ","operators"}],"Section",ExpressionUUID -> "c0c13e67-5a90-4f50-9e40-626f2d77823f"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{RowBox[{"\[ScriptCapitalL]","[","v_","]"}],":="," ",RowBox[
+{RowBox[{"D","[",RowBox[{"v",",","t"}],"]"}]," ","+"," ","v"}]}]," ",";"," ",RowBox[
+{RowBox[{"\[ScriptCapitalN]","[","v_","]"}],":="," ",RowBox[{RowBox[{"v","^","2"}]," ","-","v"}]}],";"," ",RowBox[
+{RowBox[{"xo","[","t_","]"}],":="," ",RowBox[{"1"," ","-"," ",RowBox[{"\[ExponentialE]","^",RowBox[
+{"-","t"}]}]}]}],";",RowBox[{RowBox[{"Eq","[","v_","]"}],":="," ",RowBox[{RowBox[
+{"\[ScriptCapitalL]","[","v","]"}]," ","+"," ",RowBox[{"\[ScriptCapitalN]","[","v","]"}],"-","1"}]}]}],"\n",RowBox[
+{RowBox[{RowBox[{"\[ScriptCapitalN]","[",RowBox[{"xo","[","t","]"}],"]"}],"//","FullSimplify"}],"//","Expand"}]}],
+"Input",CellLabel -> "In[32]:= ",ExpressionUUID -> "cb768735-18dd-468f-a266-6599a76153f7"],Cell[
+BoxData[
+RowBox[{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","2"}]," ","t"}]],"-",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"-","t"}]]}],StandardForm],"Output",CellLabel -> "Out[33]= ",
+ExpressionUUID -> "e8047072-fd67-4abd-bb85-2a3d0d0f9ea4"]},Open],ExpressionUUID -> "db164cd0-9d3f-4dcd-ae21-bfb1f547c374"],Cell[
+TextData[
+{"The"," ","form"," ","of"," ","the",StyleBox[RowBox[{" ","\[ScriptCapitalN]"," "}]],"acting"," ","on"," ","our"," ","initial"," ","guest"," ","give"," ","us"," ","a"," ","clue"," ","for"," ","the"," ","election"," ","of"," ","the",StyleBox[
+RowBox[{" ","\[ScriptCapitalH]"}]]}],"Text",ExpressionUUID -> "eff6c00e-07f9-4ba0-94ad-68e23331a683"],Cell[
+BoxData[
+{RowBox[{RowBox[{"\[ScriptCapitalH]1","[",RowBox[{"t_",",","C1_",",","C2_"}],"]"}],":="," ",RowBox[
+{"C1"," ","+"," ",RowBox[{"C2",SuperscriptBox["\[ExponentialE]",RowBox[{"-","t"}]]}]}]}],"\n",RowBox[
+{RowBox[{"\[ScriptCapitalH]2","[",RowBox[{"t_",",","C1_",",","C2_"}],"]"}],":="," ",RowBox[
+{RowBox[{RowBox[{"+"," ","C1"}]," ",RowBox[{"Exp","[",RowBox[{"-","t"}],"]"}]}]," ","+"," ",RowBox[
+{"C2"," ",RowBox[{"Exp","[",RowBox[{RowBox[{"-","2"}],"t"}],"]"}]}]}]}]}],"Input",
+CellLabel -> "In[3]:= ",ExpressionUUID -> "a0717f51-b5f5-4316-8c29-5f9f74c41972"]},
+Open],ExpressionUUID -> "f541485a-2512-4ffe-b2ae-47a49818c484"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Some"," ","simple"," ","checking"}],"Section",ExpressionUUID -> "9373a536-9927-4946-8b5c-15b148aeb98d"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{"\[ScriptCapitalL]","[",RowBox[{"xo","[","t","]"}],"]"}],"\n",RowBox[
+{"DSolveValue","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{RowBox[{"\[ScriptCapitalL]","[",RowBox[
+{"v","[","t","]"}],"]"}],"=="," ","0"}],",",RowBox[{RowBox[{"v","[","0","]"}],"==","0"}]}],"}"}],",",RowBox[
+{"v","[","t","]"}],",","t"}],"]"}],"\n",RowBox[{"VerificationTest","[",RowBox[{RowBox[
+{"xo","[","0","]"}],","," ","0",",",RowBox[{"TestID","\[Rule]","\"xo is ok for y[0]\""}]}],"]"}],"\n",RowBox[
+{"VerificationTest","[",RowBox[{RowBox[{"Limit","[",RowBox[{RowBox[{"xo","[","t","]"}],",",RowBox[
+{"t","\[Rule]"," ","\[Infinity]"}]}],"]"}],","," ","1",",",RowBox[{"TestID","\[Rule]","\"xo is ok at \[Infinity]\""}]}],"]"}],"\n",RowBox[
+{"VerificationTest","[",RowBox[{RowBox[{RowBox[{"\[ScriptCapitalN]","[",RowBox[{"v","[","t","]"}],"]"}]," ","+"," ",RowBox[
+{"\[ScriptCapitalL]","[",RowBox[{"v","[","t","]"}],"]"}],"-","1"}],","," ",RowBox[
+{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],"2"],"+",RowBox[{SuperscriptBox[
+"v","\[Prime]"],"[","t","]"}]}],","," ",RowBox[{"TestID","\[Rule]","\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\""}]}],"]"}],"\n",RowBox[
+{RowBox[{"VerificationTest","[",RowBox[{RowBox[{"Eq","[",RowBox[{"v","[","t","]"}],"]"}],","," ",RowBox[
+{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],"2"],"+",RowBox[{SuperscriptBox[
+"v","\[Prime]"],"[","t","]"}]}],","," ",RowBox[{"TestID","\[Rule]","\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\""}]}],"]"}],"\n"}]}],
+"Input",CellLabel -> "In[40]:= ",ExpressionUUID -> "5fc9dfa3-0558-4f2e-b6fb-bca9450a2a9c"],Cell[
+BoxData[
+"1",StandardForm],"Output",CellLabel -> "Out[40]= ",ExpressionUUID -> "7813cda0-7240-426b-ac73-45419bc3f3cc"],Cell[
+BoxData[
+"0",StandardForm],"Output",CellLabel -> "Out[41]= ",ExpressionUUID -> "10793195-830c-491c-abc0-68d86d2aad08"],Cell[
+BoxData[
+InterpretationBox[RowBox[{TagBox["TestObject","SummaryHead"],"[",DynamicModuleBox[
+{Set[Typeset`open$$,False],Set[Typeset`embedState$$,"Ready"]},TemplateBox[{PaneSelectorBox[
+{False -> GridBox[{{PaneBox[ButtonBox[DynamicBox[FEPrivate`FrontEndResource["FEBitmaps",
+"SummaryBoxOpener"]],RuleDelayed[ButtonFunction,Set[Typeset`open$$,True]],Appearance -> None,
+BaseStyle -> {},Evaluator -> Automatic,Method -> "Preemptive"],Alignment -> {Center,Center},
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}]],GraphicsBox[{InsetBox[BoxData[FormBox[
+PaneBox[DynamicBox[FEPrivate`FrontEndResource["MUnitExpressions","SuccessIcon"]],
+Alignment -> Center,ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue[
+"FontCapHeight"],Power[AbsoluteCurrentValue[Magnification],-1]]]}]],TraditionalForm]]]},
+PlotRange -> {{0,1},{0,1}},Background -> GrayLevel[0.93`],Axes -> False,AspectRatio -> 1,
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}],Frame -> True,FrameTicks -> None,FrameStyle -> Directive[
+Thickness[Tiny],GrayLevel[0.55`]]],GridBox[{{RowBox[{TagBox["\"Outcome: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+"\"Success\"","SummaryItem"]}]},{RowBox[{TagBox["\"Test ID: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+PaneSelectorBox[{False -> TagBox["\"xo is ok for y[0]\"",HoldForm],True -> StyleBox[
+TagBox[TagBox[TooltipBox[TagBox["\"xo is ok for y[0]\"",HoldForm],"\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated["xo is ok for y[0]"]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],"SummaryItem"]}]}},GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Automatic}}},
+AutoDelete -> False,GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},
+GridBoxSpacings -> {"Columns" -> {{2}},"Rows" -> {{Automatic}}},BaseStyle -> {ShowStringCharacters -> False,NumberMarks -> False,PrintPrecision -> 3,ShowSyntaxStyles -> False}]}},
+GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Top}}},AutoDelete -> False,
+GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},BaselinePosition -> {1,1}],True -> GridBox[
+{{PaneBox[ButtonBox[DynamicBox[FEPrivate`FrontEndResource["FEBitmaps","SummaryBoxCloser"]],
+RuleDelayed[ButtonFunction,Set[Typeset`open$$,False]],Appearance -> None,BaseStyle -> {},
+Evaluator -> Automatic,Method -> "Preemptive"],Alignment -> {Center,Center},ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}]],GraphicsBox[{InsetBox[BoxData[FormBox[PaneBox[DynamicBox[
+FEPrivate`FrontEndResource["MUnitExpressions","SuccessIcon"]],Alignment -> Center,
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}]],TraditionalForm]]]},PlotRange -> {{0,1},{0,1}},
+Background -> GrayLevel[0.93`],Axes -> False,AspectRatio -> 1,ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}],Frame -> True,FrameTicks -> None,FrameStyle -> Directive[Thickness[
+Tiny],GrayLevel[0.55`]]],GridBox[{{RowBox[{TagBox["\"Outcome: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+"\"Success\"","SummaryItem"]}]},{RowBox[{TagBox["\"Test ID: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+PaneSelectorBox[{False -> TagBox["\"xo is ok for y[0]\"",HoldForm],True -> StyleBox[
+TagBox[TagBox[TooltipBox[TagBox["\"xo is ok for y[0]\"",HoldForm],"\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated["xo is ok for y[0]"]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],"SummaryItem"]}]},{RowBox[{TagBox["\"Input: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> RowBox[{"xo","[","0","]"}],True -> StyleBox[TagBox[TagBox[TooltipBox[RowBox[
+{"xo","[","0","]"}],"\"Copy to clipboard.\"",TooltipStyle -> "TextStyling"],Function[
+Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],EventHandlerTag[{RuleDelayed[
+"MouseClicked",CopyToClipboard[Unevaluated[xo[0]]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]},{RowBox[{TagBox["\"Expected output: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> "0",True -> StyleBox[TagBox[TagBox[TooltipBox["0","\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated[0]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]},{RowBox[{TagBox["\"Actual output: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> "0",True -> StyleBox[TagBox[TagBox[TooltipBox["0","\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated[0]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]}},GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Automatic}}},
+AutoDelete -> False,GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},
+GridBoxSpacings -> {"Columns" -> {{2}},"Rows" -> {{Automatic}}},BaseStyle -> {ShowStringCharacters -> False,NumberMarks -> False,PrintPrecision -> 3,ShowSyntaxStyles -> False}]}},
+GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Top}}},AutoDelete -> False,
+GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},BaselinePosition -> {1,1}]},
+Dynamic[Typeset`open$$],ImageSize -> Automatic]},"SummaryPanel"],RuleDelayed[DynamicModuleValues,
+{}],ExpressionUUID -> "62b2be87-2319-4373-9cef-d9f105857682"],"]"}],TestObject[Association[
+"MetaInformation" -> None,"AbsoluteTime" -> 3.9902337221797049999999999999`15.654603319428015*^9,
+"SameTest" -> SameQ,"SameMessages" -> Testing`MessageMatchQ,"MemoryConstraint" -> DirectedInfinity[
+1],"TimeConstraint" -> DirectedInfinity[1],"CreationID" -> "cc0b01eb-cbb0-4187-adff-bf00e1b8a8e8",
+"TestID" -> "xo is ok for y[0]","TestFileName" -> "","EvaluationID" -> "eb5424e2-64d7-4926-af97-3c7c53c34f26",
+"Input" -> HoldForm[xo[0]],"ExpectedMessages" -> HoldForm[{}],"ActualOutput" -> HoldForm[
+0],"ActualMessages" -> {},"AbsoluteTimeUsed" -> 0.000164`2.36535884587969,"CPUTimeUsed" -> 1.6400000001226545`*^-4,
+"MemoryUsed" -> 3392,"IntermediateTestsTree" -> {},"ExpectedOutput" -> HoldForm[0],
+"Outcome" -> "Success","FailureType" -> None]],Selectable -> False,Editable -> False,
+SelectWithContents -> True],StandardForm],"Output",CellLabel -> "Out[42]= ",ExpressionUUID -> "dce97bd7-80d6-4e94-890f-174c3fd0986b"],Cell[
+BoxData[
+InterpretationBox[RowBox[{TagBox["TestObject","SummaryHead"],"[",DynamicModuleBox[
+{Set[Typeset`open$$,False],Set[Typeset`embedState$$,"Ready"]},TemplateBox[{PaneSelectorBox[
+{False -> GridBox[{{PaneBox[ButtonBox[DynamicBox[FEPrivate`FrontEndResource["FEBitmaps",
+"SummaryBoxOpener"]],RuleDelayed[ButtonFunction,Set[Typeset`open$$,True]],Appearance -> None,
+BaseStyle -> {},Evaluator -> Automatic,Method -> "Preemptive"],Alignment -> {Center,Center},
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}]],GraphicsBox[{InsetBox[BoxData[FormBox[
+PaneBox[DynamicBox[FEPrivate`FrontEndResource["MUnitExpressions","SuccessIcon"]],
+Alignment -> Center,ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue[
+"FontCapHeight"],Power[AbsoluteCurrentValue[Magnification],-1]]]}]],TraditionalForm]]]},
+PlotRange -> {{0,1},{0,1}},Background -> GrayLevel[0.93`],Axes -> False,AspectRatio -> 1,
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}],Frame -> True,FrameTicks -> None,FrameStyle -> Directive[
+Thickness[Tiny],GrayLevel[0.55`]],ExpressionUUID -> "eb60df86-4b2d-49af-b4c2-4c3e41e8e311"],GridBox[
+{{RowBox[{TagBox["\"Outcome: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+"\"Success\"","SummaryItem"]}]},{RowBox[{TagBox["\"Test ID: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+PaneSelectorBox[{False -> TagBox["\"xo is ok at \[Infinity]\"",HoldForm],True -> StyleBox[
+TagBox[TagBox[TooltipBox[TagBox["\"xo is ok at \[Infinity]\"",HoldForm],"\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated["xo is ok at \[Infinity]"]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],"SummaryItem"]}]}},GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Automatic}}},
+AutoDelete -> False,GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},
+GridBoxSpacings -> {"Columns" -> {{2}},"Rows" -> {{Automatic}}},BaseStyle -> {ShowStringCharacters -> False,NumberMarks -> False,PrintPrecision -> 3,ShowSyntaxStyles -> False}]}},
+GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Top}}},AutoDelete -> False,
+GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},BaselinePosition -> {1,1}],True -> GridBox[
+{{PaneBox[ButtonBox[DynamicBox[FEPrivate`FrontEndResource["FEBitmaps","SummaryBoxCloser"]],
+RuleDelayed[ButtonFunction,Set[Typeset`open$$,False]],Appearance -> None,BaseStyle -> {},
+Evaluator -> Automatic,Method -> "Preemptive"],Alignment -> {Center,Center},ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}]],GraphicsBox[{InsetBox[BoxData[FormBox[PaneBox[DynamicBox[
+FEPrivate`FrontEndResource["MUnitExpressions","SuccessIcon"]],Alignment -> Center,
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}]],TraditionalForm]]]},PlotRange -> {{0,1},{0,1}},
+Background -> GrayLevel[0.93`],Axes -> False,AspectRatio -> 1,ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}],Frame -> True,FrameTicks -> None,FrameStyle -> Directive[Thickness[
+Tiny],GrayLevel[0.55`]],ExpressionUUID -> "0b6c991d-267d-444e-bed2-2d4a213baa5b"],GridBox[
+{{RowBox[{TagBox["\"Outcome: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+"\"Success\"","SummaryItem"]}]},{RowBox[{TagBox["\"Test ID: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+PaneSelectorBox[{False -> TagBox["\"xo is ok at \[Infinity]\"",HoldForm],True -> StyleBox[
+TagBox[TagBox[TooltipBox[TagBox["\"xo is ok at \[Infinity]\"",HoldForm],"\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated["xo is ok at \[Infinity]"]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],"SummaryItem"]}]},{RowBox[{TagBox["\"Input: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> RowBox[{UnderscriptBox["\[Limit]",RowBox[{"t","\[Rule]","\[Infinity]"}]],RowBox[
+{"xo","[","t","]"}]}],True -> StyleBox[TagBox[TagBox[TooltipBox[RowBox[{UnderscriptBox[
+"\[Limit]",RowBox[{"t","\[Rule]","\[Infinity]"}]],RowBox[{"xo","[","t","]"}]}],"\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated[Limit[xo[
+t],t -> Infinity]]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]},{RowBox[{TagBox["\"Expected output: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> "1",True -> StyleBox[TagBox[TagBox[TooltipBox["1","\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated[1]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]},{RowBox[{TagBox["\"Actual output: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> "1",True -> StyleBox[TagBox[TagBox[TooltipBox["1","\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated[1]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]}},GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Automatic}}},
+AutoDelete -> False,GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},
+GridBoxSpacings -> {"Columns" -> {{2}},"Rows" -> {{Automatic}}},BaseStyle -> {ShowStringCharacters -> False,NumberMarks -> False,PrintPrecision -> 3,ShowSyntaxStyles -> False}]}},
+GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Top}}},AutoDelete -> False,
+GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},BaselinePosition -> {1,1}]},
+Dynamic[Typeset`open$$],ImageSize -> Automatic]},"SummaryPanel"],RuleDelayed[DynamicModuleValues,
+{}],ExpressionUUID -> "6f757cb8-4c0b-4c53-b5d5-f451bacc045b"],"]"}],TestObject[Association[
+"MetaInformation" -> None,"AbsoluteTime" -> 3.9902337221997519999999999999`15.654603319430201*^9,
+"SameTest" -> SameQ,"SameMessages" -> Testing`MessageMatchQ,"MemoryConstraint" -> DirectedInfinity[
+1],"TimeConstraint" -> DirectedInfinity[1],"CreationID" -> "3c5ec86e-89a9-41f1-95ae-f77c1926051d",
+"TestID" -> "xo is ok at \[Infinity]","TestFileName" -> "","EvaluationID" -> "2f303537-778d-46c5-9dc7-cd320563f5f5",
+"Input" -> HoldForm[Limit[xo[t],t -> Infinity]],"ExpectedMessages" -> HoldForm[{}],
+"ActualOutput" -> HoldForm[1],"ActualMessages" -> {},"AbsoluteTimeUsed" -> 0.00052`2.866518341466791,
+"CPUTimeUsed" -> 5.230000000011614`*^-4,"MemoryUsed" -> 3448,"IntermediateTestsTree" -> {},
+"ExpectedOutput" -> HoldForm[1],"Outcome" -> "Success","FailureType" -> None]],Selectable -> False,
+Editable -> False,SelectWithContents -> True],StandardForm],"Output",CellLabel -> "Out[43]= ",
+ExpressionUUID -> "813065c9-198c-4a56-a664-83157a816b07"],Cell[
+BoxData[InterpretationBox[
+RowBox[{TagBox["TestObject","SummaryHead"],"[",DynamicModuleBox[{Set[Typeset`open$$,
+False],Set[Typeset`embedState$$,"Ready"]},TemplateBox[{PaneSelectorBox[{False -> GridBox[
+{{PaneBox[ButtonBox[DynamicBox[FEPrivate`FrontEndResource["FEBitmaps","SummaryBoxOpener"]],
+RuleDelayed[ButtonFunction,Set[Typeset`open$$,True]],Appearance -> None,BaseStyle -> {},
+Evaluator -> Automatic,Method -> "Preemptive"],Alignment -> {Center,Center},ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}]],GraphicsBox[{InsetBox[BoxData[FormBox[PaneBox[DynamicBox[
+FEPrivate`FrontEndResource["MUnitExpressions","SuccessIcon"]],Alignment -> Center,
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}]],TraditionalForm]]]},PlotRange -> {{0,1},{0,1}},
+Background -> GrayLevel[0.93`],Axes -> False,AspectRatio -> 1,ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}],Frame -> True,FrameTicks -> None,FrameStyle -> Directive[Thickness[
+Tiny],GrayLevel[0.55`]],ExpressionUUID -> "cc8ccbd1-2e87-4be7-a826-5e2c97216ec4"],GridBox[
+{{RowBox[{TagBox["\"Outcome: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+"\"Success\"","SummaryItem"]}]},{RowBox[{TagBox["\"Test ID: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+PaneSelectorBox[{False -> TagBox["\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\"",
+HoldForm],True -> StyleBox[TagBox[TagBox[TooltipBox[TagBox["\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\"",
+HoldForm],"\"Copy to clipboard.\"",TooltipStyle -> "TextStyling"],Function[Annotation[
+Slot[1],"Copy to clipboard.","Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",
+CopyToClipboard[Unevaluated["\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent"]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],"SummaryItem"]}]}},GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Automatic}}},
+AutoDelete -> False,GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},
+GridBoxSpacings -> {"Columns" -> {{2}},"Rows" -> {{Automatic}}},BaseStyle -> {ShowStringCharacters -> False,NumberMarks -> False,PrintPrecision -> 3,ShowSyntaxStyles -> False}]}},
+GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Top}}},AutoDelete -> False,
+GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},BaselinePosition -> {1,1}],True -> GridBox[
+{{PaneBox[ButtonBox[DynamicBox[FEPrivate`FrontEndResource["FEBitmaps","SummaryBoxCloser"]],
+RuleDelayed[ButtonFunction,Set[Typeset`open$$,False]],Appearance -> None,BaseStyle -> {},
+Evaluator -> Automatic,Method -> "Preemptive"],Alignment -> {Center,Center},ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}]],GraphicsBox[{InsetBox[BoxData[FormBox[PaneBox[DynamicBox[
+FEPrivate`FrontEndResource["MUnitExpressions","SuccessIcon"]],Alignment -> Center,
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}]],TraditionalForm]]]},PlotRange -> {{0,1},{0,1}},
+Background -> GrayLevel[0.93`],Axes -> False,AspectRatio -> 1,ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}],Frame -> True,FrameTicks -> None,FrameStyle -> Directive[Thickness[
+Tiny],GrayLevel[0.55`]],ExpressionUUID -> "5c2dba6a-1b48-4a3d-a94c-7af7a958a956"],GridBox[
+{{RowBox[{TagBox["\"Outcome: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+"\"Success\"","SummaryItem"]}]},{RowBox[{TagBox["\"Test ID: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+PaneSelectorBox[{False -> TagBox["\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\"",
+HoldForm],True -> StyleBox[TagBox[TagBox[TooltipBox[TagBox["\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\"",
+HoldForm],"\"Copy to clipboard.\"",TooltipStyle -> "TextStyling"],Function[Annotation[
+Slot[1],"Copy to clipboard.","Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",
+CopyToClipboard[Unevaluated["\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent"]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],"SummaryItem"]}]},{RowBox[{TagBox["\"Input: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> RowBox[{RowBox[{"\[ScriptCapitalN]","[",RowBox[{"v","[","t","]"}],"]"}],"+",RowBox[
+{"\[ScriptCapitalL]","[",RowBox[{"v","[","t","]"}],"]"}],"-","1"}],True -> StyleBox[
+TagBox[TagBox[TooltipBox[RowBox[{RowBox[{"\[ScriptCapitalN]","[",RowBox[{"v","[","t","]"}],"]"}],"+",RowBox[
+{"\[ScriptCapitalL]","[",RowBox[{"v","[","t","]"}],"]"}],"-","1"}],"\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated[Plus[\[ScriptCapitalN][
+v[t]],\[ScriptCapitalL][v[t]],-1]]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]},{RowBox[{TagBox["\"Expected output: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],
+"2"],"+",RowBox[{SuperscriptBox["v","\[Prime]",MultilineFunction -> None],"[","t","]"}]}],True -> StyleBox[
+TagBox[TagBox[TooltipBox[RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],
+"2"],"+",RowBox[{SuperscriptBox["v","\[Prime]",MultilineFunction -> None],"[","t","]"}]}],
+"\"Copy to clipboard.\"",TooltipStyle -> "TextStyling"],Function[Annotation[Slot[
+1],"Copy to clipboard.","Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",
+CopyToClipboard[Unevaluated[Plus[-1,Power[v[t],2],Derivative[1][v][t]]]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]},{RowBox[{TagBox["\"Actual output: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],
+"2"],"+",RowBox[{SuperscriptBox["v","\[Prime]",MultilineFunction -> None],"[","t","]"}]}],True -> StyleBox[
+TagBox[TagBox[TooltipBox[RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],
+"2"],"+",RowBox[{SuperscriptBox["v","\[Prime]",MultilineFunction -> None],"[","t","]"}]}],
+"\"Copy to clipboard.\"",TooltipStyle -> "TextStyling"],Function[Annotation[Slot[
+1],"Copy to clipboard.","Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",
+CopyToClipboard[Unevaluated[Plus[-1,Power[v[t],2],Derivative[1][v][t]]]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]}},GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Automatic}}},
+AutoDelete -> False,GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},
+GridBoxSpacings -> {"Columns" -> {{2}},"Rows" -> {{Automatic}}},BaseStyle -> {ShowStringCharacters -> False,NumberMarks -> False,PrintPrecision -> 3,ShowSyntaxStyles -> False}]}},
+GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Top}}},AutoDelete -> False,
+GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},BaselinePosition -> {1,1}]},
+Dynamic[Typeset`open$$],ImageSize -> Automatic]},"SummaryPanel"],RuleDelayed[DynamicModuleValues,
+{}],ExpressionUUID -> "0719e2cf-45b3-40d5-ba0e-166b1cf66a2f"],"]"}],TestObject[Association[
+"MetaInformation" -> None,"AbsoluteTime" -> 3.990233722220604`15.654603319432468*^9,
+"SameTest" -> SameQ,"SameMessages" -> Testing`MessageMatchQ,"MemoryConstraint" -> DirectedInfinity[
+1],"TimeConstraint" -> DirectedInfinity[1],"CreationID" -> "8c6ee6d3-c25d-4f25-9f92-a6c53aa0285f",
+"TestID" -> "\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent",
+"TestFileName" -> "","EvaluationID" -> "9e09867f-e0e3-4eef-bf3c-5081cc214c04","Input" -> HoldForm[
+Plus[\[ScriptCapitalN][v[t]],\[ScriptCapitalL][v[t]],-1]],"ExpectedMessages" -> HoldForm[
+{}],"ActualOutput" -> HoldForm[Plus[-1,Power[v[t],2],Derivative[1][v][t]]],"ActualMessages" -> {},
+"AbsoluteTimeUsed" -> 0.000123`2.2404201092713873,"CPUTimeUsed" -> 1.1900000001219269`*^-4,
+"MemoryUsed" -> 3600,"IntermediateTestsTree" -> {},"ExpectedOutput" -> HoldForm[Plus[
+-1,Power[v[t],2],Derivative[1][v][t]]],"Outcome" -> "Success","FailureType" -> None]],
+Selectable -> False,Editable -> False,SelectWithContents -> True],StandardForm],"Output",
+CellLabel -> "Out[44]= ",ExpressionUUID -> "4fea3571-91cf-48b7-a0e9-c5df50dba52a"],Cell[
+BoxData[
+InterpretationBox[RowBox[{TagBox["TestObject","SummaryHead"],"[",DynamicModuleBox[
+{Set[Typeset`open$$,False],Set[Typeset`embedState$$,"Ready"]},TemplateBox[{PaneSelectorBox[
+{False -> GridBox[{{PaneBox[ButtonBox[DynamicBox[FEPrivate`FrontEndResource["FEBitmaps",
+"SummaryBoxOpener"]],RuleDelayed[ButtonFunction,Set[Typeset`open$$,True]],Appearance -> None,
+BaseStyle -> {},Evaluator -> Automatic,Method -> "Preemptive"],Alignment -> {Center,Center},
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}]],GraphicsBox[{InsetBox[BoxData[FormBox[
+PaneBox[DynamicBox[FEPrivate`FrontEndResource["MUnitExpressions","SuccessIcon"]],
+Alignment -> Center,ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue[
+"FontCapHeight"],Power[AbsoluteCurrentValue[Magnification],-1]]]}]],TraditionalForm]]]},
+PlotRange -> {{0,1},{0,1}},Background -> GrayLevel[0.93`],Axes -> False,AspectRatio -> 1,
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}],Frame -> True,FrameTicks -> None,FrameStyle -> Directive[
+Thickness[Tiny],GrayLevel[0.55`]],ExpressionUUID -> "9676ca36-91f1-4cf4-9bcf-975784b90428"],GridBox[
+{{RowBox[{TagBox["\"Outcome: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+"\"Success\"","SummaryItem"]}]},{RowBox[{TagBox["\"Test ID: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+PaneSelectorBox[{False -> TagBox["\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\"",
+HoldForm],True -> StyleBox[TagBox[TagBox[TooltipBox[TagBox["\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\"",
+HoldForm],"\"Copy to clipboard.\"",TooltipStyle -> "TextStyling"],Function[Annotation[
+Slot[1],"Copy to clipboard.","Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",
+CopyToClipboard[Unevaluated["\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent"]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],"SummaryItem"]}]}},GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Automatic}}},
+AutoDelete -> False,GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},
+GridBoxSpacings -> {"Columns" -> {{2}},"Rows" -> {{Automatic}}},BaseStyle -> {ShowStringCharacters -> False,NumberMarks -> False,PrintPrecision -> 3,ShowSyntaxStyles -> False}]}},
+GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Top}}},AutoDelete -> False,
+GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},BaselinePosition -> {1,1}],True -> GridBox[
+{{PaneBox[ButtonBox[DynamicBox[FEPrivate`FrontEndResource["FEBitmaps","SummaryBoxCloser"]],
+RuleDelayed[ButtonFunction,Set[Typeset`open$$,False]],Appearance -> None,BaseStyle -> {},
+Evaluator -> Automatic,Method -> "Preemptive"],Alignment -> {Center,Center},ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}]],GraphicsBox[{InsetBox[BoxData[FormBox[PaneBox[DynamicBox[
+FEPrivate`FrontEndResource["MUnitExpressions","SuccessIcon"]],Alignment -> Center,
+ImageSize -> Dynamic[{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[
+AbsoluteCurrentValue[Magnification],-1]]]}]],TraditionalForm]]]},PlotRange -> {{0,1},{0,1}},
+Background -> GrayLevel[0.93`],Axes -> False,AspectRatio -> 1,ImageSize -> Dynamic[
+{Automatic,Times[3.5`,Times[CurrentValue["FontCapHeight"],Power[AbsoluteCurrentValue[
+Magnification],-1]]]}],Frame -> True,FrameTicks -> None,FrameStyle -> Directive[Thickness[
+Tiny],GrayLevel[0.55`]],ExpressionUUID -> "2ccebaa1-aeb5-4331-862c-62664b8bb830"],GridBox[
+{{RowBox[{TagBox["\"Outcome: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+"\"Success\"","SummaryItem"]}]},{RowBox[{TagBox["\"Test ID: \"","SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[
+PaneSelectorBox[{False -> TagBox["\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\"",
+HoldForm],True -> StyleBox[TagBox[TagBox[TooltipBox[TagBox["\"\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent\"",
+HoldForm],"\"Copy to clipboard.\"",TooltipStyle -> "TextStyling"],Function[Annotation[
+Slot[1],"Copy to clipboard.","Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",
+CopyToClipboard[Unevaluated["\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent"]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],"SummaryItem"]}]},{RowBox[{TagBox["\"Input: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> RowBox[{"Eq","[",RowBox[{"v","[","t","]"}],"]"}],True -> StyleBox[TagBox[
+TagBox[TooltipBox[RowBox[{"Eq","[",RowBox[{"v","[","t","]"}],"]"}],"\"Copy to clipboard.\"",
+TooltipStyle -> "TextStyling"],Function[Annotation[Slot[1],"Copy to clipboard.","Tooltip"]]],
+EventHandlerTag[{RuleDelayed["MouseClicked",CopyToClipboard[Unevaluated[Eq[v[t]]]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]},{RowBox[{TagBox["\"Expected output: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],
+"2"],"+",RowBox[{SuperscriptBox["v","\[Prime]",MultilineFunction -> None],"[","t","]"}]}],True -> StyleBox[
+TagBox[TagBox[TooltipBox[RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],
+"2"],"+",RowBox[{SuperscriptBox["v","\[Prime]",MultilineFunction -> None],"[","t","]"}]}],
+"\"Copy to clipboard.\"",TooltipStyle -> "TextStyling"],Function[Annotation[Slot[
+1],"Copy to clipboard.","Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",
+CopyToClipboard[Unevaluated[Plus[-1,Power[v[t],2],Derivative[1][v][t]]]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]},{RowBox[{TagBox["\"Actual output: \"",
+"SummaryItemAnnotation"],"\[InvisibleSpace]",TagBox[PaneBox[TagBox[PaneSelectorBox[
+{False -> RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],
+"2"],"+",RowBox[{SuperscriptBox["v","\[Prime]",MultilineFunction -> None],"[","t","]"}]}],True -> StyleBox[
+TagBox[TagBox[TooltipBox[RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[RowBox[{"v","[","t","]"}],
+"2"],"+",RowBox[{SuperscriptBox["v","\[Prime]",MultilineFunction -> None],"[","t","]"}]}],
+"\"Copy to clipboard.\"",TooltipStyle -> "TextStyling"],Function[Annotation[Slot[
+1],"Copy to clipboard.","Tooltip"]]],EventHandlerTag[{RuleDelayed["MouseClicked",
+CopyToClipboard[Unevaluated[Plus[-1,Power[v[t],2],Derivative[1][v][t]]]]],Method -> "Preemptive",PassEventsDown -> Automatic,PassEventsUp -> True}]],
+Background -> GrayLevel[0.85`],StripOnInput -> False]},Dynamic[CurrentValue["MouseOver"]],
+ImageSize -> Automatic,FrameMargins -> 0],Function[Short[Slot[1],Rational[2,3]]]],
+ImageSize -> {{1,500},Automatic},BaselinePosition -> Baseline,ContentPadding -> False,
+FrameMargins -> 0,StripOnInput -> True],"SummaryItem"]}]}},GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Automatic}}},
+AutoDelete -> False,GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},
+GridBoxSpacings -> {"Columns" -> {{2}},"Rows" -> {{Automatic}}},BaseStyle -> {ShowStringCharacters -> False,NumberMarks -> False,PrintPrecision -> 3,ShowSyntaxStyles -> False}]}},
+GridBoxAlignment -> {"Columns" -> {{Left}},"Rows" -> {{Top}}},AutoDelete -> False,
+GridBoxItemSize -> {"Columns" -> {{Automatic}},"Rows" -> {{Automatic}}},BaselinePosition -> {1,1}]},
+Dynamic[Typeset`open$$],ImageSize -> Automatic]},"SummaryPanel"],RuleDelayed[DynamicModuleValues,
+{}],ExpressionUUID -> "a5a3bc66-baac-45f7-a7d6-c97aeeaec234"],"]"}],TestObject[Association[
+"MetaInformation" -> None,"AbsoluteTime" -> 3.990233722242438`15.654603319434846*^9,
+"SameTest" -> SameQ,"SameMessages" -> Testing`MessageMatchQ,"MemoryConstraint" -> DirectedInfinity[
+1],"TimeConstraint" -> DirectedInfinity[1],"CreationID" -> "3cb2b261-55ae-4b70-95cd-6e3c85d81ed7",
+"TestID" -> "\[ScriptCapitalN] operator and \[ScriptCapitalL] operator are congruent",
+"TestFileName" -> "","EvaluationID" -> "1302cfcb-a245-4148-b7ca-912b3e9c824d","Input" -> HoldForm[
+Eq[v[t]]],"ExpectedMessages" -> HoldForm[{}],"ActualOutput" -> HoldForm[Plus[-1,Power[
+v[t],2],Derivative[1][v][t]]],"ActualMessages" -> {},"AbsoluteTimeUsed" -> 0.00017`2.3809639192102656,
+"CPUTimeUsed" -> 1.7300000000375348`*^-4,"MemoryUsed" -> 3600,"IntermediateTestsTree" -> {},
+"ExpectedOutput" -> HoldForm[Plus[-1,Power[v[t],2],Derivative[1][v][t]]],"Outcome" -> "Success",
+"FailureType" -> None]],Selectable -> False,Editable -> False,SelectWithContents -> True],
+StandardForm],"Output",CellLabel -> "Out[45]= ",ExpressionUUID -> "e3a3a2be-b216-4d6d-8724-2fb5fff6382c"]},
+Open],ExpressionUUID -> "4908f24d-492f-4399-87c2-17574b4ea000"]},Open],ExpressionUUID -> "fd4d26d5-7a9c-4716-9d1a-30ff5147fe06"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Extracting"," ","and"," ","solving"}],"Section",ExpressionUUID -> "ecee993a-4875-43fa-9e0a-e04df6d00daa"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"\[ScriptCapitalL]","[",RowBox[{"x1s","[","t","]"}],"]"}]," ","=="," ",RowBox[
+{RowBox[{"\[ScriptCapitalH]2","[",RowBox[{"t",",","C1",","," ","C2"}],"]"}]," ",RowBox[
+{"\[ScriptCapitalN]","[",RowBox[{"xo","[","t","]"}],"]"}]}]}],"\n",RowBox[{RowBox[
+{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","4"}]," ","t"}]]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox["\[ExponentialE]","t"]}],")"}]," ",RowBox[
+{"(",RowBox[{"C2","+",RowBox[{"C1"," ",SuperscriptBox["\[ExponentialE]","t"]}]}],")"}]}]," ","//","Expand"}],"\n",RowBox[
+{RowBox[{RowBox[{"\[ScriptCapitalH]2","[",RowBox[{"t",",","C1",","," ","C2"}],"]"}]," ",RowBox[
+{"\[ScriptCapitalN]","[",RowBox[{"xo","[","t","]"}],"]"}]}],"//","Expand"}]}],"Input",
+CellLabel -> "In[11]:= ",ExpressionUUID -> "33810278-ed56-47f7-8853-f371270260fb"],Cell[
+BoxData[
+RowBox[{RowBox[{RowBox[{"x1s","[","t","]"}],"+",RowBox[{SuperscriptBox["x1s","\[Prime]",
+MultilineFunction -> None],"[","t","]"}]}],"\[Equal]",RowBox[{RowBox[{"(",RowBox[
+{RowBox[{"C2"," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","2"}]," ","t"}]]}],"+",RowBox[
+{"C1"," ",SuperscriptBox["\[ExponentialE]",RowBox[{"-","t"}]]}]}],")"}]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox["\[ExponentialE]",RowBox[{"-","t"}]],"+",SuperscriptBox[
+RowBox[{"(",RowBox[{"1","-",SuperscriptBox["\[ExponentialE]",RowBox[{"-","t"}]]}],")"}],
+"2"]}],")"}]}]}],StandardForm],"Output",CellLabel -> "Out[11]= ",ExpressionUUID -> "51be18fa-6f29-420f-854d-6a1023586116"],Cell[
+BoxData[
+RowBox[{RowBox[{RowBox[{"-","C2"}]," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[
+{"-","4"}]," ","t"}]]}],"-",RowBox[{"C1"," ",SuperscriptBox["\[ExponentialE]",RowBox[
+{RowBox[{"-","3"}]," ","t"}]]}],"+",RowBox[{"C2"," ",SuperscriptBox["\[ExponentialE]",
+RowBox[{RowBox[{"-","3"}]," ","t"}]]}],"+",RowBox[{"C1"," ",SuperscriptBox["\[ExponentialE]",
+RowBox[{RowBox[{"-","2"}]," ","t"}]]}]}],StandardForm],"Output",CellLabel -> "Out[12]= ",
+ExpressionUUID -> "05697cfc-5279-4157-8620-f72bb79c2588"],Cell[
+BoxData[RowBox[{RowBox[
+{"C2"," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","4"}]," ","t"}]]}],"+",RowBox[
+{"C1"," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","3"}]," ","t"}]]}],"-",RowBox[
+{"C2"," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","3"}]," ","t"}]]}],"-",RowBox[
+{"C1"," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","2"}]," ","t"}]]}]}],
+StandardForm],"Output",CellLabel -> "Out[13]= ",ExpressionUUID -> "b69473f9-0c60-493f-a590-bcc81ddb9bfb"]},
+Open],ExpressionUUID -> "ea27c558-ddb2-4514-8b1b-3922ec8cdc4b"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{RowBox[{RowBox[{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[
+{"-","4"}]," ","t"}]]," ",RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[
+"\[ExponentialE]","t"]}],")"}]," ",RowBox[{"(",RowBox[{"C2","+",RowBox[{"C1"," ",SuperscriptBox[
+"\[ExponentialE]","t"]}]}],")"}]}],"+",RowBox[{"y1","[","t","]"}],"+",RowBox[{SuperscriptBox[
+"y1","\[Prime]"],"[","t","]"}]}],"\[Equal]","0"}]],"Input",CellLabel -> "In[14]:= ",
+ExpressionUUID -> "94f145dc-b84d-4d8c-82be-3b693b2ed3ff"],Cell[
+BoxData[RowBox[{RowBox[
+{RowBox[{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","4"}]," ","t"}]]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox["\[ExponentialE]","t"]}],")"}]," ",RowBox[
+{"(",RowBox[{"C2","+",RowBox[{"C1"," ",SuperscriptBox["\[ExponentialE]","t"]}]}],")"}]}],"+",RowBox[
+{"y1","[","t","]"}],"+",RowBox[{SuperscriptBox["y1","\[Prime]",MultilineFunction -> None],"[","t","]"}]}],"\[Equal]","0"}],
+StandardForm],"Output",CellLabel -> "Out[14]= ",ExpressionUUID -> "1a909b5b-304f-4dc0-a2ad-14c59aba6bdd"]},
+Open],ExpressionUUID -> "c8c745e9-fba6-4683-af07-cd90bb365c64"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"We"," ","can",StyleBox[RowBox[{" "," "}]],"calculate"," ","the"," ","final"," ","function"}],
+"Subsection",ExpressionUUID -> "ae25725b-b542-48b3-ad13-856619fccf2b"],Cell[
+CellGroupData[
+{Cell[
+BoxData[{RowBox[{RowBox[{"x1","[","t_","]"}],":="," ",RowBox[{"Evaluate","[",RowBox[
+{"DSolveValue","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{RowBox[{"\[ScriptCapitalL]","[",RowBox[
+{"x1s","[","t","]"}],"]"}]," ","=="," ",RowBox[{RowBox[{"\[ScriptCapitalH]1","[",RowBox[
+{"t",",","C1",","," ","C2"}],"]"}]," ",RowBox[{"\[ScriptCapitalN]","[",RowBox[{"xo","[","t","]"}],"]"}]}]}],",",RowBox[
+{RowBox[{"x1s","[","0","]"}],"==","0"}]}],"}"}],",",RowBox[{"x1s","[","t","]"}],",","t"}],"]"}],"]"}]}],"\n",RowBox[
+{RowBox[{"xtilda","[","t_","]"}],":="," ",RowBox[{RowBox[{"xo","[","t","]"}]," ","+"," ",RowBox[
+{"x1","[","t","]"}]}]}],"\n",RowBox[{"FullSimplify","[",RowBox[{RowBox[{"xtilda","[","t","]"}]," ","-",RowBox[
+{"(",RowBox[{"1","-",RowBox[{FractionBox["1","6"]," ",SuperscriptBox["\[ExponentialE]",
+RowBox[{RowBox[{"-","4"}]," ","t"}]]," ",SuperscriptBox[RowBox[{"(",RowBox[{RowBox[
+{"-","1"}],"+",SuperscriptBox["\[ExponentialE]","t"]}],")"}],"2"]," ",RowBox[{"(",RowBox[
+{RowBox[{"2"," ","C2"}],"+",RowBox[{RowBox[{"(",RowBox[{RowBox[{"3"," ","C1"}],"+","C2"}],")"}]," ",SuperscriptBox[
+"\[ExponentialE]","t"]}]}],")"}]}],"-",RowBox[{"Cosh","[","t","]"}],"+",RowBox[{"Sinh","[","t","]"}]}],")"}]}],"]"}]}],
+"Input",CellLabel -> "In[65]:= ",ExpressionUUID -> "6418a9a8-af99-4c7a-8a4b-2d0dbe3dc9a3"],Cell[
+BoxData[
+RowBox[{FractionBox["1","6"]," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[
+{"-","3"}]," ","t"}]]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"-","6"}]," ","C1"," ",SuperscriptBox[
+"\[ExponentialE]",RowBox[{"2"," ","t"}]]," ",RowBox[{"Log","[",SuperscriptBox["\[ExponentialE]",
+"t"],"]"}]}],"+",RowBox[{RowBox[{"(",RowBox[{RowBox[{"-","1"}],"+",SuperscriptBox[
+"\[ExponentialE]","t"]}],")"}]," ",RowBox[{"(",RowBox[{RowBox[{RowBox[{"-","3"}]," ","C1"}],"+",RowBox[
+{"4"," ","C2"}],"+",RowBox[{RowBox[{"(",RowBox[{RowBox[{"9"," ","C1"}],"-",RowBox[
+{"4"," ","C2"}]}],")"}]," ",RowBox[{"Cosh","[","t","]"}]}],"+",RowBox[{"9"," ","C1"," ",RowBox[
+{"Sinh","[","t","]"}]}]}],")"}]}]}],")"}]}],StandardForm],"Output",CellLabel -> "Out[67]= ",
+ExpressionUUID -> "c0b3284a-7beb-4c71-81cc-716c0d48c56f"]},Open],ExpressionUUID -> "d1c2539c-e709-440f-8526-6aeec09634a0"]},
+Open],ExpressionUUID -> "6a6666ef-af8b-42fe-bd04-ae3bb8decde7"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"What"," ","we"," ","are"," ","solving"}],"Subsection",ExpressionUUID -> "7777fe5e-7c0b-4786-b562-a92a4686ddb1"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{" ",RowBox[{RowBox[{RowBox[{"\[ScriptCapitalH]2","[",RowBox[
+{"t",",","C1",","," ","C2"}],"]"}]," ",RowBox[{"\[ScriptCapitalN]","[",RowBox[{"xo","[","t","]"}],"]"}]}],"//","Expand"}]}]],
+"Input",CellLabel -> "In[64]:= ",ExpressionUUID -> "bb6292a9-280a-4cc3-b788-778fe6ba8c82"],Cell[
+BoxData[
+RowBox[{RowBox[{"C2"," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","4"}]," ","t"}]]}],"+",RowBox[
+{"C1"," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","3"}]," ","t"}]]}],"-",RowBox[
+{"C2"," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","3"}]," ","t"}]]}],"-",RowBox[
+{"C1"," ",SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","2"}]," ","t"}]]}]}],
+StandardForm],"Output",CellLabel -> "Out[64]= ",ExpressionUUID -> "2ae37afc-d965-48d5-b481-19d2936e504b"]},
+Open],ExpressionUUID -> "f0694d90-28d5-4415-809e-0d73a4bcfe68"]},Open],ExpressionUUID -> "a0c07bff-68e8-48b6-86f7-863be99e28dd"],Cell[
+CellGroupData[
+{Cell[
+TextData[{"Now"," ","we"," ","can"," ","calculate"," ","the"," ","Residue"}],
+"Subsection",ExpressionUUID -> "bcb1cc9d-60ca-4c26-b7cb-44b54a4f15d5"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"R","=",RowBox[{"Integrate","[",RowBox[{RowBox[{RowBox[{"(",RowBox[
+{RowBox[{RowBox[{"Eq","[",RowBox[{"xtilda","[","t","]"}],"]"}],"//","N"}],"//","FullSimplify"}],")"}],"^","2"}],","," ",RowBox[
+{"{",RowBox[{"t",","," ","0"," ",",","2"}],"}"}]}],"]"}]}]],"Input",CellLabel -> "In[68]:= ",
+ExpressionUUID -> "da4c9e75-7c02-4de3-9668-55cdcf08f569"],Cell[
+BoxData[RowBox[{RowBox[
+{"0.07574414968310139`","\[VeryThinSpace]"}],"+",RowBox[{"0.0006661984832430357`"," ",SuperscriptBox[
+"C1","4"]}],"+",RowBox[{SuperscriptBox["C1","3"]," ",RowBox[{"(",RowBox[{RowBox[{"-","0.015582857518829263`"}],"+",RowBox[
+{"0.001161463589449352`"," ","C2"}]}],")"}]}],"+",RowBox[{"0.07627828963973216`"," ","C2"}],"+",RowBox[
+{"0.01705585368458673`"," ",SuperscriptBox["C2","2"]}],"-",RowBox[{"0.0012762624914905984`"," ",SuperscriptBox[
+"C2","3"]}],"+",RowBox[{"0.00002943178028136373`"," ",SuperscriptBox["C2","4"]}],"+",RowBox[
+{SuperscriptBox["C1","2"]," ",RowBox[{"(",RowBox[{RowBox[{"0.09976048981929789`","\[VeryThinSpace]"}],"-",RowBox[
+{"0.01950432672031477`"," ","C2"}],"+",RowBox[{"0.0007843763306321083`"," ",SuperscriptBox[
+"C2","2"]}]}],")"}]}],"+",RowBox[{"C1"," ",RowBox[{"(",RowBox[{RowBox[{"0.17901989109960004`","\[VeryThinSpace]"}],"+",RowBox[
+{"0.07714950916638968`"," ","C2"}],"-",RowBox[{"0.008460912851668834`"," ",SuperscriptBox[
+"C2","2"]}],"+",RowBox[{"0.00024370157697872763`"," ",SuperscriptBox["C2","3"]}]}],")"}]}]}],
+StandardForm],"Output",CellLabel -> "Out[68]= ",ExpressionUUID -> "77dbbd4c-5784-4071-9a7d-9be8857a318d"]},
+Open],ExpressionUUID -> "effd6289-b7e9-4360-9150-12878b8a9e95"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"valuesH1"," ","="," ",RowBox[{RowBox[{"NMinimize","[",RowBox[
+{"R",",",RowBox[{"{",RowBox[{"C1",",","C2"}],"}"}]}],"]"}],"[",RowBox[{"[","2","]"}],"]"}]}]],
+"Input",CellLabel -> "In[69]:= ",ExpressionUUID -> "3af2951b-c826-448d-b06b-4ca9b44f9953"],Cell[
+BoxData[
+RowBox[{"{",RowBox[{RowBox[{"C1","\[Rule]",RowBox[{"-","0.25897876097542427`"}]}],",",RowBox[
+{"C2","\[Rule]",RowBox[{"-","1.2543170880982935`"}]}]}],"}"}],StandardForm],"Output",
+CellLabel -> "Out[69]= ",ExpressionUUID -> "6d6794b3-3860-452a-84a0-d2dfb8904ba5"]},
+Open],ExpressionUUID -> "beceb02c-8f81-42e9-a89d-e93dc4296864"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{"Plot","[",RowBox[{RowBox[{"{",RowBox[{RowBox[{"Tanh","[","t","]"}],",",RowBox[
+{"xo","[","t","]"}],",",RowBox[{RowBox[{"xtilda","[","t","]"}],"/.","valuesH1"}]}],"}"}],",",RowBox[
+{"{",RowBox[{"t",",","0",",","6"}],"}"}]}],"]"}]],"Input",CellLabel -> "In[70]:= ",
+ExpressionUUID -> "5da9a9ef-cbb2-45bf-a8e0-4f8800d6cbbe"],Cell[
+BoxData[GraphicsBox[
+{{{{{},{},TagBox[{Directive[Opacity[1.`],RGBColor[0.24`,0.6`,0.8`],AbsoluteThickness[
+2]],LineBox[CompressedData["1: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"]]},
+Function[Annotation[Slot[1],"Charting`Private`Tag#1"]]],TagBox[{Directive[Opacity[
+1.`],RGBColor[0.95`,0.627`,0.1425`],AbsoluteThickness[2]],LineBox[CompressedData[
+"1:eJwVz39YywkcB/BvSsvol2rfQmi0Vq5bKMSTz0fu5Md1dY6WovRrm6QUilKiW5zb9lSTEzE9J5VWDo8QRVTm8vNUOBpNqS3tizQq2X398X7ez+u/99slOml13BiCIALpfOvPqxKPBydlLyaIbMm3zo114z7gRABRfdaiZloE3NN3xUs5iUDU2J7a4JgI7y4slSRwsoDgsdgsZhbsYw1MWc+RQXaf3PRxvxRabq/s/pVzAqYfMHF+cPE4JJ1MvRPEqYa8P9+NbA+oggaJ5Gogpx5EUyrGs5OvwVjzFIY2/gFsVIvXdD5vgRV7osQXQ55A1z8kf4/sMVzaFddR+kgNh5+ZCnN2PIVnYZt5KWmvQV1uYaP26ADbAKmgAXvgswrshnJfgU1r3Pn54X0gctV1VcVoYMb0hApxNAX+WzYVtxtfw4KOLS1LCt6D1aCb28I13dAwnP1T67EB0FWIy54efQOi6ypV/b5BUJbmNmwu74GimLJJDhs/wcOHBiFf3gueoZ2Gr3FDcCan3dtxhxbUA0H3ccUIcD3qrLJ4Ovjw0smLtXYU4q2bqngaHeRVpgv5fCM0Vv98q3Z3H3CsLQJ3HiMwVFgaG/WlD2q2ZlfKFCa46OQ4DZX6Flpd5YxfCsZgVAlVPunFW5iZ85i7ocgUPQXCCMKvH3yDX3orjplh0qbcbbfy+qFjq3ixVDIWF85mG/Vt/XDed51lU745mkUaflzuqAdWyO1n5WIGzlacvjYuSA+gIfJvbrfA/fLvna5n6aGIJbLk7ByH2sRdl+VKPew7sWm/TzwTjxyymxb/rx6O3z/SLNs6Hnt9hvVKgx4yE+XvnFMmICjcrzBYFPRFcR3XRVuimewyt59HwR+jOjO1wAoVS+a03F5OQe3bAMoqzBqFLpLdqzZQ0O66QLNwpg3+/SE177skCkTuMTx5qQ0+XdnzJTybgoaQ8IwlU22xK7iwUiKjYG6orsK+xBa36OYb3IopSMhZ9sRv8kT04ieHRZdRcEBgMWwin4igYa/3OEdBnXOUUWdvh3bM2EFZLQVXvuaaesjsMKYplQi+ScH9C0t1Ult7nO11Vll3h4Km6YJmSYE98mRO9e4PKfjt0tqSTqYDWlVuS09ro2A9+0VEuNQBbU3kzrL/KBip4U2exWCh39pB7wY1BbtNtXcLs1i4OcPMIl5DAWumb5QrQeIiNx9PfTcFaYkhH5m7SBzy1ka29VIwZV6sipNBokOBp7yT9o3R5GL/TBI7ncfe6KfNlEp/SN9L4l/LM8zNtRScqGw8pP2dxMYFmmXzaDf3zvFRHSVR5rb/SCFt+xjrVPE1EivvzjscpKP/ejivLKkncXxA4Jhw2hEfPKbW3SDRsS1SJKBdvndZ88dGEjPaxexM2otOZrJi75HYdNkz6Azt6I6+Gn81if6dFRLTPgoYpUMHI16RKJk8XGRFW5nAiEzXkNi2emeJE23DCJtx/g29Z4ip4NE+OCmM70KRKCpUrwmnzdMIZ/m9J/G518e5AtqtFTuMoQMkPnIJtkymPdU3vyzvE4nciT3VubRvEYoM5RCJOfbctHzaIpUySDVCIj/lqm8x7Ql5tTO6Rkn0dD9lOE37HF/1yWgk8Yt3d9U52v8DxdlLFQ=="]]},
+Function[Annotation[Slot[1],"Charting`Private`Tag#2"]]],TagBox[{Directive[Opacity[
+1.`],RGBColor[0.455`,0.7`,0.21`],AbsoluteThickness[2]],LineBox[CompressedData["1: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"]]},
+Function[Annotation[Slot[1],"Charting`Private`Tag#3"]]]}},{}}},{DisplayFunction -> Identity,RuleDelayed[
+PlotInteractivity,True],DisplayFunction -> Identity,Ticks -> {Automatic,Automatic},AxesOrigin -> {0,0},FrameTicks -> {{Automatic,Automatic},{Automatic,Automatic}},GridLines -> {None,None},RuleDelayed[
+PlotInteractivity,True],DefaultBaseStyle -> {"PlotGraphics","Graphics"},DisplayFunction -> Identity,PlotRangePadding -> {{Scaled[
+0.02`],Scaled[0.02`]},{Scaled[0.05`],Scaled[0.05`]}},PlotRangeClipping -> True,ImagePadding -> All,RuleDelayed[
+PlotInteractivity,True],DisplayFunction -> Identity,RuleDelayed[PlotInteractivity,
+True],DefaultBaseStyle -> {"PlotGraphics","Graphics"},AspectRatio -> NCache[Power[
+GoldenRatio,-1],0.6180339887498948`],Axes -> {True,True},AxesLabel -> {None,None},AxesOrigin -> {0,0},RuleDelayed[
+DisplayFunction,Identity],Frame -> {{False,False},{False,False}},FrameLabel -> {{None,None},{None,None}},FrameTicks -> {{Automatic,Automatic},{Automatic,Automatic}},GridLines -> {None,None},GridLinesStyle -> Directive[
+GrayLevel[0.5`,0.4`]],Method -> CompressedData["1:eJzlUstOwzAQbMv7wlscuPENfAAqLYVKFKqm6t1N1u0K1xt5bYnw2/wAtqs+CbkgTkRKtPbuzuxM9mZMA7lXq9V413+eka1sLE4DpyC59EEbpHDK3pPTmTBFYgsFfOQTTWdpJiymW03Xq6ZHI/IpptzVFoxILZKWOxV8Bz4YgWFfZ27j83m3VXLug6HHeuuRY+gTY0RtrKPGYGgccBDXEYqhhOhBSkgtVw4UdD7hZKr8a2W9ojIwGe8GYbjfSh6vw/QJ9S+wwkhtQ7lCDbypu8QqaQAkmVnLGSbTowyW5pTg5kqkMANtK3HD6O9JsK2pVEmuSMLxhfQ2xelqM3rA07hKcyPOAtiYSTkL0Z8EPwD3v6sPEEkqvPhJx+m4Ucw/0F35oEVkMtTCAg+J1GseOyrlnYQpkb0XxYJiPuRhWKbFzSZCyJcULW+6mTcVbbH67Ykii/UNgX1hbEkBLsH/jKFkzS6ieTlCNhLKwX9y4gucBRzd"],PlotRange -> {{0,6},{0.`,1.007486277103605`}},PlotRangeClipping -> True,PlotRangePadding -> {{Scaled[
+0.02`],Scaled[0.02`]},{Scaled[0.02`],Scaled[0.02`]}},Ticks -> {Automatic,Automatic}},
+ExpressionUUID -> "2440f1e0-6eaa-4606-bfbd-c921b9a89592"],StandardForm],"Output",
+CellLabel -> "Out[70]= ",ExpressionUUID -> "4640b38a-4ded-424a-ab7a-f8ae5ea4e53f"]},
+Open],ExpressionUUID -> "518f67e6-68a5-4aa4-8765-6ca86e4c476b"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{RowBox[{"(",RowBox[{RowBox[{"xtilda","[","t","]"}],"/.","valuesH1"}],")"}],"//","FullSimplify"}]],
+"Input",CellLabel -> "In[60]:= ",ExpressionUUID -> "083723a0-cbe7-429e-9183-7c861e9b1500"],Cell[
+BoxData[
+RowBox[{SuperscriptBox["\[ExponentialE]",RowBox[{RowBox[{"-","4"}]," ","t"}]]," ",RowBox[
+{"(",RowBox[{RowBox[{"-","0.5506073966702041`"}],"+",RowBox[{SuperscriptBox["\[ExponentialE]",
+"t"]," ",RowBox[{"(",RowBox[{RowBox[{"2.175202116494238`","\[VeryThinSpace]"}],"+",RowBox[
+{SuperscriptBox["\[ExponentialE]","t"]," ",RowBox[{"(",RowBox[{RowBox[{"-","2.6985820429778635`"}],"+",RowBox[
+{SuperscriptBox["\[ExponentialE]","t"]," ",RowBox[{"(",RowBox[{RowBox[{"0.07398732315382972`","\[VeryThinSpace]"}],"+",SuperscriptBox[
+"\[ExponentialE]","t"]}],")"}]}]}],")"}]}]}],")"}]}]}],")"}]}],StandardForm],"Output",
+CellLabel -> "Out[60]= ",ExpressionUUID -> "c67c6fe8-6c8e-456f-8190-2eff9d70b9e4"]},
+Open],ExpressionUUID -> "ee840449-8513-4fe2-b8fb-4b182c777e29"],Cell[
+TextData[{"We"," ","can"," ","see"," ","the"," ","error"}],
+"Text",ExpressionUUID -> "99511fd8-d920-489e-9dff-6bba66f55aa7"],Cell[
+CellGroupData[
+{Cell[
+BoxData[RowBox[{RowBox[{"Integrate","[",RowBox[{RowBox[{RowBox[{"(",RowBox[
+{RowBox[{"(",RowBox[{RowBox[{"xtilda","[","t","]"}],"/.","valuesH1"}],")"}]," ","-",RowBox[
+{"Tanh","[","t","]"}]}],")"}],"^"," ","2"}]," ",",",RowBox[{"{",RowBox[{"t",",","0",",","5"}],"}"}]}],"]"}],"//","Chop"}]],
+"Input",CellLabel -> "In[71]:= ",ExpressionUUID -> "444fa827-d5ad-4fc6-924d-c672edd1738a"],Cell[
+BoxData[
+"0.00021348410539134832`",StandardForm],"Output",CellLabel -> "Out[71]= ",ExpressionUUID -> "b565b139-2d91-4628-a651-2d8030cc5911"]},
+Open],ExpressionUUID -> "1a8818f9-0458-44e9-947f-8bfaa89147eb"]},Open],ExpressionUUID -> "3def1945-1c37-487b-b770-8454c5f47bf7"]},
+Open],ExpressionUUID -> "fb19c145-6604-47bd-9ecb-c377fc1ae113"]},Open],ExpressionUUID -> "29797ea9-a9c5-4f92-9181-1944233b1712"]},
+StyleDefinitions -> "Default.nb",FrontEndVersion -> "15. for Wolfram Cloud 1.76 (June 11, 2026)"]
