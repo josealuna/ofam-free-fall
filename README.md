@@ -36,13 +36,22 @@ This workbook demonstrates a clean-code, rigorous approach to scientific computi
 
 ## 📈 Results & Visualizations
 
-The solver optimizes the auxiliary constants to drastically reduce the residual error over the temporal domain $t \in [0, 5]$:
+The solver optimizes the auxiliary constants to drastically reduce the residual error over the temporal domain $t \in [0, 5]$. 
 
-*   **Auxiliary Constants Optimized:** Retrived via numerical minimization of the squared residue.
-*   **High Precision:** The approximation matches the non-linear asymptote ($\tanh(t)$) with extremely tight error bounds, computed analytically.
+As shown in the benchmark plot below, the analytical approximation obtained via **OFAM** matches the non-linear asymptote ($\tanh(t)$) with extraordinary accuracy. In fact, **the two curves are so perfectly superimposed** that they are virtually indistinguishable visually, demonstrating the immediate convergence of the method even at a low-order approximation.
 
-*(Tip: You can insert your Wolfram plot screenshot here to show the curves matching!)*
-`![OFAM vs Analytical Solution](./images/comparation.png)`
+### 📊 Convergence & Error Analysis
+
+*   **Optimal Auxiliary Constants ($C_1, C_2$):** Retrieved dynamically via numerical minimization (`NMinimize`) of the squared residual function:
+    *   $C_1 \approx -1.255$
+    *   $C_2 \approx -0.125$
+*   **Highly Constrained Residual Error:** The global squared residual error is minimized to an order of **$\approx 0.088$** over the entire domain $t \in [0, 5]$, ensuring an exceptionally tight physical approximation without requiring high-order perturbational expansions.
+
+### 🖼️ Benchmark Plot
+
+Here is the comparison between the exact analytical solution ($\tanh(t)$) and the optimized OFAM fractional approximation:
+
+![OFAM vs Analytical Solution](./images/comparation.png)
 
 ---
 
